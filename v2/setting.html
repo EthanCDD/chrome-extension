@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LLM助手 - 设置</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 LLM助手 - 设置</h1>
+      <p class="subtitle">配置您的API信息</p >
+    </header>
+
+    <main>
+      <div class="form-section">
+        <div class="form-group">
+          <label for="apiUrl">API URL:</label>
+          <input type="url" id="apiUrl" placeholder="例如: https://api.openai.com/v1/chat/completions">
+          <small class="help-text">请输入您的API服务地址</small>
+        </div>
+
+        <div class="form-group">
+          <label for="apiKey">API Key:</label>
+          <input type="password" id="apiKey" placeholder="请输入您的API密钥">
+          <button type="button" id="toggleApiKey" class="toggle-btn">👁️</button>
+          <small class="help-text">您的API密钥将被安全存储在本地</small>
+        </div>
+
+        <div class="form-group">
+          <label for="modelName">Model Name:</label>
+          <input type="text" id="modelName" placeholder="例如: gpt-3.5-turbo, gpt-4, claude-3-sonnet">
+          <small class="help-text">请输入要使用的模型名称</small>
+        </div>
+
+        <div class="form-actions">
+          <button id="saveBtn" class="save-btn">💾 保存设置</button>
+          <button id="testBtn" class="test-btn">🔧 测试连接</button>
+          <button id="resetBtn" class="reset-btn">🔄 重置设置</button>
+        </div>
+      </div>
+
+      <div class="status-section">
+        <div id="statusMessage" class="status-message"></div>
+      </div>
+
+      <div class="info-section">
+        <h3>📋 使用说明</h3>
+        <ul>
+          <li><strong>API URL:</strong> 您的LLM服务API地址，支持OpenAI兼容接口</li>
+          <li><strong>API Key:</strong> 用于身份验证的密钥，请妥善保管</li>
+          <li><strong>Model Name:</strong> 要使用的AI模型名称，如gpt-3.5-turbo、gpt-4等</li>
+          <li><strong>测试连接:</strong> 验证您的API配置是否正确</li>
+          <li><strong>数据安全:</strong> 所有配置信息仅存储在您的浏览器本地</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2024 LLM助手 - 让AI更贴近您的工作流</p >
+    </footer>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

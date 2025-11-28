@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LLM助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🤖</div>
+      <h2 class="title">LLM助手</h2>
+      <p class="subtitle">智能文本处理工具</p >
+    </div>
+
+    <div class="mode-section">
+      <h3 class="section-title">工作模式</h3>
+      <div class="mode-options">
+        <label class="mode-option">
+          <input type="radio" name="mode" value="default" id="defaultMode">
+          <span class="mode-label">
+            <span class="mode-icon">📝</span>
+            <span class="mode-text">
+              <strong>默认模式</strong>
+              <small>划词解释/翻译</small>
+            </span>
+          </span>
+        </label>
+
+        <label class="mode-option">
+          <input type="radio" name="mode" value="chat" id="chatMode">
+          <span class="mode-label">
+            <span class="mode-icon">💬</span>
+            <span class="mode-text">
+              <strong>对话模式</strong>
+              <small>智能问答交互</small>
+            </span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="status-section">
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="status">插件已关闭</span>
+      </div>
+    </div>
+
+    <div class="actions-section">
+      <button id="toggleBtn" class="primary-btn">
+        <span class="btn-icon">🔌</span>
+        <span class="btn-text">启用插件</span>
+      </button>
+
+      <button id="openChatBtn" class="secondary-btn" style="display:none;">
+        <span class="btn-icon">💬</span>
+        <span class="btn-text">开启对话</span>
+      </button>
+
+      <button id="settingsBtn" class="settings-btn">
+        <span class="btn-icon">⚙️</span>
+        <span class="btn-text">设置</span>
+      </button>
+    </div>
+
+    <div class="footer">
+      <p class="version">v2.0</p >
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

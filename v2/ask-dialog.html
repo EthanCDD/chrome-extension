@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>提问对话框</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: rgba(0, 0, 0, 0.5);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dialog-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      width: 500px;
+      max-width: 90vw;
+      max-height: 80vh;
+      overflow: hidden;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .dialog-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #f9fafb;
+      position: relative;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 40px;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .close-button:hover {
+      background: #f5f5f5;
+      color: #666;
+    }
+
+    .selected-text {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #374151;
+      max-height: 100px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+
+    .dialog-body {
+      padding: 20px 24px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .question-input {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+
+    .question-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .dialog-footer {
+      padding: 16px 24px 20px;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      border-top: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      min-width: 80px;
+    }
+
+    .btn-cancel {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-cancel:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-primary:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+    }
+
+    .response-container {
+      margin-top: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #f9fafb;
+      max-height: 300px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .response-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      background: white;
+      font-weight: 500;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .response-content {
+      padding: 16px;
+      line-height: 1.6;
+      color: #374151;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+
+    .loading-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #6b7280;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #e5e7eb;
+      border-top: 2px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="dialog-container">
+    <div class="dialog-header">
+      <h3 class="dialog-title">
+        ❓ 提问选中文本
+      </h3>
+      <button class="close-button" onclick="closeDialog()">×</button>
+      <div class="selected-text" id="selectedText"></div>
+    </div>
+
+    <div class="dialog-body">
+      <div class="input-group">
+        <label class="input-label" for="questionInput">请输入您的问题：</label>
+        <textarea
+          id="questionInput"
+          class="question-input"
+          placeholder="例如：这段文字是什么意思？请详细解释一下这个概念..."
+          autofocus
+        ></textarea>
+      </div>
+
+      <div class="response-container" id="responseContainer">
+        <div class="response-header">
+          <span>🤖 AI 回复</span>
+          <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+            <div class="spinner"></div>
+            <span>正在思考中...</span>
+          </div>
+        </div>
+        <div class="response-content" id="responseContent"></div>
+      </div>
+    </div>
+
+    <div class="dialog-footer" id="dialogFooter">
+      <button class="btn btn-cancel" onclick="closeDialog()">取消</button>
+      <button class="btn btn-primary" id="askButton" onclick="askQuestion()">提问</button>
+    </div>
+  </div>
+
+  <script>
+    let selectedText = '';
+    let isAsking = false;
+    let hasAnswered = false;
+
+    // 初始化对话框
+    function initDialog(text) {
+      selectedText = text;
+      document.getElementById('selectedText').textContent = text;
+
+      // 监听 Enter 键快捷提交
+      document.getElementById('questionInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          askQuestion();
+        }
+      });
+    }
+
+    // 关闭对话框
+    function closeDialog() {
+      document.body.style.animation = 'fadeOut 0.2s ease-out';
+      setTimeout(() => {
+        window.parent.postMessage({ action: 'closeAskDialog' }, '*');
+      }, 200);
+    }
+
+    // 复制结果
+    function copyResult() {
+      const responseContent = document.getElementById('responseContent');
+      const textContent = responseContent.textContent.replace('🤖 AI正在思考中...', '').trim();
+
+      navigator.clipboard.writeText(textContent).then(() => {
+        const copyBtn = document.getElementById('copyButton');
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '已复制!';
+        copyBtn.style.background = '#20c997';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+          copyBtn.style.background = '#28a745';
+        }, 2000);
+      }).catch(err => {
+        console.error('复制失败:', err);
+        alert('复制失败，请手动复制');
+      });
+    }
+
+    // 重新提问
+    function askAgain() {
+      // 重置状态
+      hasAnswered = false;
+      document.getElementById('questionInput').value = '';
+      document.getElementById('responseContainer').style.display = 'none';
+
+      // 恢复原始按钮布局
+      updateFooterButtons('initial');
+
+      // 聚焦输入框
+      document.getElementById('questionInput').focus();
+    }
+
+    // 更新底部按钮
+    function updateFooterButtons(state) {
+      console.log('updateFooterButtons 被调用，状态:', state);
+      const footer = document.getElementById('dialogFooter');
+
+      if (!footer) {
+        console.error('找不到 dialogFooter 元素');
+        return;
+      }
+
+      console.log('找到 footer 元素，当前内容:', footer.innerHTML);
+
+      if (state === 'initial') {
+        footer.innerHTML = `
+          <button class="btn btn-cancel" onclick="closeDialog()">取消</button>
+          <button class="btn btn-primary" id="askButton" onclick="askQuestion()">提问</button>
+        `;
+        console.log('已更新为 initial 状态');
+      } else if (state === 'completed') {
+        footer.innerHTML = `
+          <button class="btn btn-cancel" onclick="closeDialog()">关闭</button>
+          <button class="btn btn-success" id="copyButton" onclick="copyResult()">复制结果</button>
+          <button class="btn btn-primary" onclick="askAgain()">继续提问</button>
+        `;
+        console.log('已更新为 completed 状态，新内容:', footer.innerHTML);
+      }
+    }
+
+    // 提问功能 - 通过消息传递调用 content.js 中的逻辑
+    function askQuestion() {
+      const questionInput = document.getElementById('questionInput');
+      const question = questionInput.value.trim();
+
+      if (!question) {
+        alert('请输入您的问题');
+        questionInput.focus();
+        return;
+      }
+
+      if (isAsking) return;
+
+      isAsking = true;
+      hasAnswered = false;
+      const askButton = document.getElementById('askButton');
+      const responseContainer = document.getElementById('responseContainer');
+      const responseContent = document.getElementById('responseContent');
+      const loadingIndicator = document.getElementById('loadingIndicator');
+
+      // 更新UI状态
+      askButton.disabled = true;
+      askButton.textContent = '提问中...';
+      responseContainer.style.display = 'block';
+      responseContent.textContent = '';
+      loadingIndicator.style.display = 'flex';
+
+      // 通过消息传递调用 content.js 中的 LLM 逻辑
+      window.parent.postMessage({
+        action: 'askQuestionWithLLM',
+        selectedText: selectedText,
+        question: question
+      }, '*');
+    }
+
+    // 处理来自 content.js 的流式响应
+    function handleStreamResponse(content) {
+      const responseContent = document.getElementById('responseContent');
+      const loadingIndicator = document.getElementById('loadingIndicator');
+
+      loadingIndicator.style.display = 'none';
+      responseContent.textContent = content;
+      responseContent.scrollTop = responseContent.scrollHeight;
+    }
+
+    // 处理响应完成
+    function handleResponseComplete() {
+      console.log('响应完成，更新按钮状态');
+
+      // 回答完成，更新按钮状态
+      hasAnswered = true;
+      isAsking = false;
+
+      console.log('设置状态完成:', { hasAnswered, isAsking });
+
+      // 立即更新按钮状态
+      updateFooterButtons('completed');
+    }
+
+    // 处理响应错误
+    function handleResponseError(errorMessage) {
+      console.error('提问失败:', errorMessage);
+
+      const responseContent = document.getElementById('responseContent');
+      const loadingIndicator = document.getElementById('loadingIndicator');
+
+      loadingIndicator.style.display = 'none';
+      responseContent.textContent = `请求失败: ${errorMessage}\n\n请检查网络连接或稍后重试。`;
+
+      // 错误情况下重置按钮状态
+      hasAnswered = false;
+      isAsking = false;
+      const askButton = document.getElementById('askButton');
+      askButton.disabled = false;
+      askButton.textContent = '提问';
+    }
+
+    // 点击背景关闭对话框
+    document.body.addEventListener('click', (e) => {
+      if (e.target === document.body) {
+        closeDialog();
+      }
+    });
+
+    // 监听来自父页面的消息
+    window.addEventListener('message', (event) => {
+      if (event.data.action === 'initAskDialog') {
+        initDialog(event.data.text);
+      } else if (event.data.action === 'streamResponse') {
+        handleStreamResponse(event.data.content);
+      } else if (event.data.action === 'responseComplete') {
+        handleResponseComplete();
+      } else if (event.data.action === 'responseError') {
+        handleResponseError(event.data.error);
+      }
+    });
+  </script>
+</body>
+</html>

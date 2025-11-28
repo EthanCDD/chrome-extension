@@ -1,0 +1,45 @@
+body {
+    width: 300px;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+#toggleBtn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#openChatBtn {
+    background-color: #2196F3;
+    color: white
+}
+
+#settingsBtn {
+    background-color: #FF9800;
+    color: white;
+    margin-left: 5px;
+}
+
+#status {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #666;
+}

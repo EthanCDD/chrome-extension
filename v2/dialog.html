@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>对话模式</title>
+  <style>
+    body { width: 400px; padding: 20px; font-family: Arial, sans-serif; }
+    textarea { width: 100%; height: 100px; margin-bottom: 10px; }
+    button { padding: 10px; }
+    #result { margin-top: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h3>💬 与LLM对话</h3>
+  <textarea id="input" placeholder="输入你的问题..."></textarea>
+  <button onclick="send()">发送</button>
+  <div id="result"></div>
+
+  <script>
+    function send() {
+      const input = document.getElementById('input').value.trim();
+      if (!input) return;
+
+      // 模拟调用 LLM API
+      fetch('https://your-llm-api.com/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: input })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('result').textContent = data.text || data.response;
+      })
+      .catch(err => {
+        document.getElementById('result').textContent = '请求失败: ' + err.message;
+      });
+    }
+  </script>
+</body>
+</html>

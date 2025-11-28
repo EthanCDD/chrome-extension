@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "LLM助手",
+  "version": "1.0",
+  "description": "划词解释与翻译，支持对话模式。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "declarativeContent",
+    "clipboardRead",
+    "contextMenus",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://dashscope.aliyuncs.com/*",
+    "*://*/viewer.html*",
+    "*://*/*.pdf",
+    "*://arxiv.org/pdf/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LLM助手"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dialog.html", "settings.html", "ask-dialog.html", "lib/mathjax/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' https://cdn.jsdelivr.net; object-src 'self'"
+  }
+}
